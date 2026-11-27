@@ -1,0 +1,14 @@
+{
+  "name": "password-strength-checker",
+  "version": "1.0.0",
+  "description": "Evaluates password strength and gives suggestions to improve it.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Password strength checker</h1>
+    <p class="intro">Type a password to see how strong it is and how to improve it. Nothing you type is stored.</p>
+
+    <label for="password">Password</label>
+    <div class="field">
+      <input id="password" type="password" maxlength="128" autocomplete="off"
+             autocapitalize="off" spellcheck="false" placeholder="Enter a password">
+      <button type="button" id="toggle" class="ghost" aria-pressed="false">Show</button>
+    </div>
+
+    <div class="meter lvl-none" id="meter" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="summary" aria-live="polite">
+      <strong id="label">No password yet</strong>
+      <span id="score"></span>
+    </div>
+
+    <dl class="stats">
+      <div><dt>Length</dt><dd id="stat-length">0</dd></div>
+      <div><dt>Strength</dt><dd id="stat-bits">0 bits</dd></div>
+      <div><dt>Time to crack</dt><dd id="stat-crack">-</dd></div>
+    </dl>
+    <p class="note">Crack time assumes 10 billion guesses per second.</p>
+
+    <h2>Requirements</h2>
+    <ul id="checks" class="checks"></ul>
+
+    <h2>Suggestions</h2>
+    <ul id="suggestions" class="suggestions" aria-live="polite">
+      <li class="empty">Start typing to get suggestions.</li>
+    </ul>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <button type="button" id="generate" class="primary">Generate a strong password</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
